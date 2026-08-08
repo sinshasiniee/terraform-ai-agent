@@ -4,12 +4,16 @@ import os
 
 from dotenv import load_dotenv
 from google import genai
+from pydantic_core import ValidationError
 from models import InfrastructureRequest
 
 def get_Infastructure_Json():
     with open("sample_response.json", "r") as file:
         data = json.load(file)
+    
     return InfrastructureRequest(**data)
+
+    
 
     # with open("sample_response.json", "r") as file:
     #     return json.load(file)

@@ -3,6 +3,7 @@
   "service_name": "payment",
   "instance_type": "t3.large",
   "ami": "",
+  "security_group_ids":"cdf",
   "environment": "dev",
   "tags": {
     "Owner": "Sinsha",

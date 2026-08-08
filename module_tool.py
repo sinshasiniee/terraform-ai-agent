@@ -1,73 +1,37 @@
 import os
 
-
-MODULES = {
-    "ec2": {
-        "module": "company-ec2",
-        "required_inputs": [
-            "service_name",
-            "ami",
-            "instance_type",
-            "subnet_id",
-            "security_group_ids",
-            "environment"
-        ],
-        "optional_inputs": [
-            "tags"
-        ],
-        "rules": [
-            "Never create a VPC",
-            "Always use an existing subnet",
-            "Always use existing security groups"
-        ]
-    },
-
-    "rds": {
-        "module": "company-rds",
-        "required_inputs": [
-            "service_name",
-            "engine",
-            "engine_version",
-            "instance_class",
-            "subnet_ids",
-            "security_group_ids",
-            "environment"
-        ],
-        "optional_inputs": [
-            "storage",
-            "tags"
-        ],
-        "rules": [
-            "Never create a VPC",
-            "Always use existing subnet group",
-            "Always use existing security groups"
-        ]
-    }
-}
+from module_parser import parse_variables
 
 
+MODULES_PATH = "company_modules"
+
+#Find module path based on resource type, finds required Inputs and also creates a dictionary of variables with their details which is then used as moduleInfo in main.py
 def search_terraform_modules(resource_type):
 
-    return MODULES.get(resource_type)
+    module_path = os.path.join(
+        MODULES_PATH,
+        resource_type
+    )
 
+    variables_file = os.path.join(
+        module_path,
+        "variables.tf"
+    )
 
-# MODULES_PATH = "company_modules"
+    if not os.path.exists(variables_file):
+        return None
 
+    variables = parse_variables(variables_file)
 
-# def search_terraform_modules(resource_type):
+    required_inputs = [
+        name
+        for name, details in variables.items()
+        if details["required"]
+    ]
 
-#     module_path = os.path.join(
-#         MODULES_PATH,
-#         resource_type,
-#         "module.txt"
-#     )
-
-#     if not os.path.exists(module_path):
-#         return None
-
-#     with open(module_path, "r") as file:
-#         return file.read()
-
-# if __name__ == "__main__":
-#     result = search_terraform_modules("ec2")
-#     print(result)
+    return {
+        "module": f"company-{resource_type}",
+        "source": f"git::https://company-git/terraform-aws-{resource_type}.git",
+        "variables": variables,
+        "required_inputs": required_inputs
+    }
