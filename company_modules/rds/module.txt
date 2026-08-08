@@ -1,0 +1,22 @@
+Company Approved RDS Module
+
+Module: company-rds
+
+Required inputs:
+- service_name
+- engine
+- engine_version
+- instance_class
+- subnet_ids
+- security_group_ids
+- environment
+
+Optional inputs:
+- storage
+- tags
+
+Rules:
+- Never create a VPC.
+- Always use existing subnet group.
+- Always use existing security groups.
+- Use company-approved RDS module.

@@ -1,0 +1,11 @@
+{
+  "resource_type": "ec2",
+  "service_name": "payment",
+  "instance_type": "t3.large",
+  "ami": "",
+  "environment": "dev",
+  "tags": {
+    "Owner": "Sinsha",
+    "Environment": "dev"
+  }
+}
