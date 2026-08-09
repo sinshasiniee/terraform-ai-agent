@@ -8,10 +8,14 @@ from pydantic_core import ValidationError
 from models import InfrastructureRequest
 
 def get_Infastructure_Json():
-    with open("sample_response.json", "r") as file:
-        data = json.load(file)
-    
-    return InfrastructureRequest(**data)
+    try:
+        with open("sample_response.json", "r") as file:
+            data = json.load(file)
+        
+        return InfrastructureRequest(**data)
+    except (json.JSONDecodeError, ValidationError) as e:
+        print(f"Error occurred while fetching infrastructure JSON: {e}")
+        return None
 
     
 

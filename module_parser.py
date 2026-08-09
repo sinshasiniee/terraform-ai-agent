@@ -6,6 +6,8 @@ def parse_variables(file_path):
     with open(file_path, "r") as file:
         content = file.read()
 
+#Using regex to find all variable blocks and extract their names, types, descriptions, and whether they are required (i.e., do not have a default value).
+#Not a best practice to use regex for parsing complex languages like HCL
     blocks = re.findall(
         r'variable\s+"([^"]+)"\s*\{(.*?)\}',
         content,
