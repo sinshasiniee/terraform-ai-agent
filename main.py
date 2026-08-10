@@ -8,6 +8,8 @@ def main():
 
     #Get the infrastructure request from the LLM in InfrastructureRequest format.  
     user_request = llm.get_Infastructure_Json()
+    print("\nUser Request:\n")
+    print(user_request)
 
     #throw error while parsing pydant model if the request is invalid.
     if user_request is None:
@@ -37,7 +39,7 @@ def main():
 
     print("\nGenerated Terraform:\n")
     print(result)
-    
+
 
 #Validate the user request against the module requirements. If there are any missing required fields, prompt the user to provide them and add them to the request. Repeat until all required fields are provided and valid.
 def validate_and_add_missing_fields(user_request,module_info):   

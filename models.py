@@ -8,7 +8,6 @@ class InfrastructureRequest(BaseModel):
 
     #empty values are allowed because missing information is expected during the conversation.
     resource_type: str = ""
-    count: int = 1
     service_name: str = ""
     instance_type: str = ""
     ami: str = ""

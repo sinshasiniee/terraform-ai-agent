@@ -1,5 +1,11 @@
 # terraform-ai-agent
 Create AI agent for creating and validating terraform
+We will use :
+LLM → interpretation
+Python/Pydantic → structure
+HCL parser → Terraform contract
+Deterministic validation → rules
+Generator → Terraform
 
 
 we have added  validation for pydant and mmodule level

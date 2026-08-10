@@ -1,78 +1,37 @@
-import re
+import hcl2
 
-#read all info from variables.tf
+
 def parse_variables(file_path):
 
     with open(file_path, "r") as file:
-        content = file.read()
-
-#Using regex to find all variable blocks and extract their names, types, descriptions, and whether they are required (i.e., do not have a default value).
-#Not a best practice to use regex for parsing complex languages like HCL
-    blocks = re.findall(
-        r'variable\s+"([^"]+)"\s*\{(.*?)\}',
-        content,
-        re.DOTALL
-    )
+        terraform = hcl2.load(file)
 
     variables = {}
 
-    for name, body in blocks:
+    for variable in terraform.get("variable", []):
 
-        type_match = re.search(
-            r'type\s*=\s*([^\n]+)',
-            body
-        )
+        for name, config in variable.items():
 
-        description_match = re.search(
-            r'description\s*=\s*"([^"]*)"',
-            body
-        )
+            name = name.strip('"')
 
-        has_default = re.search(
-            r'default\s*=',
-            body
-        )
+            variable_type = config.get("type")
 
-        variables[name] = {
-            "type": type_match.group(1).strip()
-                if type_match else None,
+            if isinstance(variable_type, str):
+                variable_type = variable_type.strip('"')
 
-            "description": description_match.group(1)
-                if description_match else None,
+                if variable_type.startswith("${") and variable_type.endswith("}"):
+                    variable_type = variable_type[2:-1]
 
-            "required": not bool(has_default)
-        }
+            description = config.get("description")
+
+            if isinstance(description, str):
+                description = description.strip('"')
+
+            variables[name] = {
+                "type": variable_type,
+                "description": description,
+                "default": config.get("default"),
+                "required": "default" not in config
+            }
 
     return variables
-
-
-# def get_required_variables(file_path):
-
-#     with open(file_path, "r") as file:
-#         content = file.read()
-
-#     blocks = re.findall(
-#         r'variable\s+"([^"]+)"\s*\{(.*?)\}',
-#         content,
-#         re.DOTALL
-#     )
-
-#     required_variables = []
-
-#     for name, body in blocks:
-
-#         if "default" not in body:
-#             required_variables.append(name)
-
-#     return required_variables
-
-
-
-
-if __name__ == "__main__":
-
-    variables = get_required_variables(
-        "company_modules/ec2/variables.tf"
-    )
-
-    print(variables)

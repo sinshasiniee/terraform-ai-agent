@@ -1,6 +1,5 @@
 {
   "resource_type": "ec2",
-  "count": "abc",
   "service_name": "payment",
   "instance_type": "t3.large",
   "ami": "",
