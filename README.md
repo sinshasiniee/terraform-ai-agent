@@ -8,8 +8,13 @@ Deterministic validation → rules
 Generator → Terraform
 
 
-we have added  validation for pydant and mmodule level
-Why we need both?
+There are now three completely different kinds of validation:
+
+Layer	               Question
+Pydantic	               Is the LLM output the correct Python structure/type?
+Module validation	     Does it satisfy our company's module contract?
+Terraform validation	Is the generated configuration valid Terraform?
+
 
 Suppose the user says:
 

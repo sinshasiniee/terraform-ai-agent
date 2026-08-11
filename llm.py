@@ -7,7 +7,8 @@ from google import genai
 from pydantic_core import ValidationError
 from models import InfrastructureRequest
 
-def get_Infastructure_Json():
+def get_infrastructure_json():
+    print("Fetching infrastructure JSON from LLM...")
     try:
         with open("sample_response.json", "r") as file:
             data = json.load(file)
@@ -79,4 +80,4 @@ User request:
 
 
 if __name__ == "__main__":
-    get_Infastructure_Json()
+    get_infrastructure_json()
