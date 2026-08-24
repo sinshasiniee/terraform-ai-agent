@@ -1,14 +1,25 @@
-from orchestrator import TerraformOrchestrator
+
+
+from agent import Agent
 
 
 def main():
 
-    orchestrator = TerraformOrchestrator()
+    agent = Agent()
 
-    result = orchestrator.run()
+    user_input = input("What infrastructure do you want to create? ")
 
-    print("\nResult:\n")
+    result = agent.run(user_input)
+
+
+    print("\nFinal result:")
     print(result)
+# orchestrator = TerraformOrchestrator()
+
+# result = orchestrator.run()
+
+# print("\nResult:\n")
+# print(result)
 
 
 if __name__ == "__main__":
